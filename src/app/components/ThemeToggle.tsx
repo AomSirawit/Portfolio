@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 import { MdDarkMode, MdLightMode } from "react-icons/md";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: string }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
     setMounted(true);
   }, []);
 
@@ -24,12 +23,15 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      aria-label="Toggle dark mode"
-      className="text-lg hover:text-accent-cyan transition-colors"
+      aria-label={theme === "dark" ? toLight : toDark}
+      className="rounded-md p-2 text-muted transition-colors hover:text-ink"
     >
       {/* แสดงไอคอนตรงข้ามกับ theme ปัจจุบัน เพื่อสื่อว่าจะสลับไปทางไหน */}
-      {mounted && theme === "dark" ? <MdLightMode /> : <MdDarkMode />}
+      <span className="block h-[1.1rem] w-[1.1rem] text-[1.1rem]">
+        {mounted && (theme === "dark" ? <MdLightMode /> : <MdDarkMode />)}
+      </span>
     </button>
   );
 }

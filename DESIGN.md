@@ -1,93 +1,56 @@
 ---
 name: Sirawit Portfolio
-description: A minimalist developer portfolio baseline.
-colors:
-  primary: "#2563eb" # blue-600 used in logo
-  neutral-bg: "#0a0a0a"
-  neutral-ink: "#ededed"
-  navbar-btn: "#111827" # gray-900
+description: Indigo-night developer portfolio built around the intro reel and project showcase renders.
+colors: # OKLCH channels, defined in src/app/globals.css
+  bg: "0.165 0.032 281 (dark) / 0.975 0.006 280 (light)"
+  surface: "0.205 0.036 282 / 0.995 0.003 280"
+  ink: "0.955 0.008 280 / 0.21 0.035 280"
+  muted: "0.76 0.025 280 / 0.46 0.03 280"
+  line: "0.31 0.035 282 / 0.885 0.012 280"
+  accent: "0.85 0.16 86" # yellow, fills only in light mode
+  accent-text: "0.86 0.15 86 / 0.52 0.12 75" # accent for text, readable in both themes
+  glow: "0.48 0.22 298 / 0.62 0.2 300" # purple key light behind media
 typography:
-  display:
-    fontFamily: "Kanit, sans-serif"
-    fontSize: "1.125rem" # text-lg
-    fontWeight: 700
-  body:
-    fontFamily: "Kanit, sans-serif"
-    fontSize: "0.875rem" # text-sm
-    lineHeight: 1.5
+  display: "Kanit 500–700, tight tracking (-0.025em max)"
+  body: "Anuphan 400–600 (Thai + Latin)"
+  mono: "JetBrains Mono 400–500, tech stack labels and dates only"
 rounded:
-  md: "6px" # rounded-md
-spacing:
-  sm: "12px" # p-3
-  md: "16px" # px-4, py-4
-  lg: "24px" # px-6
-components:
-  button-primary:
-    backgroundColor: "{colors.navbar-btn}"
-    textColor: "{colors.neutral-ink}"
-    rounded: "{rounded.md}"
-    padding: "12px"
+  media: "20px (hero/detail), 16px (featured), 12px (grid)"
+  pill: "9999px buttons"
 ---
 
 # Design System: Sirawit Portfolio
 
-## 1. Overview
+## North star
 
-**Creative North Star: "The Minimalist Starter"**
+The site borrows its world from the assets: the intro reel and the showcase renders are indigo night with a purple key light and one warm yellow. The page stays quiet so those images carry the color.
 
-This system represents a clean, baseline developer portfolio. It prioritizes dark-mode legibility and functional navigation. The aesthetic is utilitarian, using standard Tailwind scales and a neutral-heavy palette with a single blue accent.
+## Color
 
-**Key Characteristics:**
-- High-contrast dark mode.
-- Utilitarian component structure.
-- Focused typography using the Kanit family.
+- Dark is the default; light mode is supported through the same tokens.
+- Yellow (`accent`) is used for the primary button, bullet dots, the one highlighted phrase in the hero, and the drenched contact band. Nowhere else.
+- Use `accent-text` for yellow text so it stays readable on light backgrounds.
+- `glow` is a blurred ambient light behind the hero video and detail images, never on cards.
 
-## 2. Colors
+## Type
 
-The palette is anchored in deep neutrals with a vibrant blue accent for identity.
+- Kanit for headings only; Anuphan for everything people read.
+- Mono is not decoration: only tech stacks and dates.
+- No uppercase tracked eyebrows above sections.
 
-### Primary
-- **Vibrant Blue** (#2563eb): Used as a brand accent in the logo.
+## Layout
 
-### Neutral
-- **Deep Onyx** (#0a0a0a): The primary background color.
-- **Soft Platinum** (#ededed): The primary text color.
-- **Charcoal Gray** (#111827): Used for secondary surfaces like buttons.
+- Container `max-w-page` (75rem), `px-5 sm:px-8`.
+- Featured work: alternating 7/5 image/text rows. Other work: two-column gallery without boxes.
+- Experience: sticky heading column + ruled list with a date column.
 
-## 3. Typography
+## Motion
 
-**Display Font:** Kanit (sans-serif)
-**Body Font:** Kanit (sans-serif)
+- Hero: `.rise` staggered text (`--i`), `.frame-in` clip-path reveal for the video.
+- Scroll: `.reveal` uses `animation-timeline: view()` inside `@supports`; content is visible without it.
+- Everything is disabled under `prefers-reduced-motion`; the video does not autoplay there.
 
-**Character:** Modern and highly legible, supporting both Thai and Latin scripts.
+## Media
 
-### Hierarchy
-- **Display** (Bold, 1.125rem): Used for the brand name in the navbar.
-- **Body** (Normal, 0.875rem): Used for general content and labels.
-
-## 4. Elevation
-
-The system is flat-by-default, relying on tonal contrast and blur effects for depth.
-
-### Shadow Vocabulary
-- **Backdrop Blur** (backdrop-filter: blur(4px)): Used on the fixed navigation bar to provide separation from content.
-
-## 5. Components
-
-### Buttons
-- **Shape:** Softly rounded (6px)
-- **Primary:** Dark charcoal background with white text.
-- **Hover:** Transitions to black.
-
-### Navigation
-- **Style:** Fixed to top, full width, with a subtle backdrop blur for transparency.
-
-## 6. Do's and Don'ts
-
-### Do:
-- **Do** maintain high contrast between text and background.
-- **Do** use Kanit for all typographic elements.
-
-### Don't:
-- **Don't** use light-mode variants; this is a committed dark-mode system.
-- **Don't** add complex gradients or shadows that deviate from the minimalist aesthetic.
+- Showcases: `/public/work/*.webp` at 1920w and `-960.webp`, rendered by `WorkImage` with `srcSet`.
+- Intro: `/public/video/intro.mp4` (H.264, faststart, no audio) + `intro-poster.webp`. Pauses when off-screen.
